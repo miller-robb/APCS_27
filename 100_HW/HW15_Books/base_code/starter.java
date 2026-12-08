@@ -31,7 +31,32 @@ class starter {
 			String choice = sc.nextLine();
 			System.out.println();
 
-			// Your code goes here.
+			if(choice.equalsIgnoreCase("2")){
+				printsArray(arr);
+			}
+			if(choice.equalsIgnoreCase("3")){
+				printsArrayBack(arr);
+			}
+			if(choice.equalsIgnoreCase("4")){
+				System.out.println("How many words would you like to print?: ");
+				int num=sc.nextInt();
+
+				printsNumber(arr,num);
+			}
+			if(choice.equalsIgnoreCase("5")){
+				System.out.println("Please enter the file name of one of the text files in the \'books\' folder: (Ex: test.txt)");
+				textFile = sc.nextLine();		// This is one of the files in the 'books' folder. It MUST exist.
+				arr = fillArray(textFile);
+
+
+			}
+			
+			if(choice.equalsIgnoreCase("7")){
+				
+				
+				System.out.println("The most common word in this book is: "+mostCommon(arr));
+				
+			}
 
 			System.out.println("----------");
 		}
@@ -42,6 +67,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
+		for(int x=0;x<arr.length;x++){
+			System.out.print(arr[x]+" ");
+		}
 
 	}
 
@@ -50,6 +78,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
+		for(int x=arr.length-1; x>-1;x--){
+			System.out.print(arr[x]+" ");
+		}
 
 	}
 
@@ -60,6 +91,17 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
+		if(num>arr.length){
+			System.out.println("There are not this many words in the book, please try again");
+		}
+		else{
+			for(int x=0; x<num;x++){
+			System.out.print(arr[x]+" ");
+			}	
+
+		}
+		
+		
 
 	}
 
@@ -70,8 +112,15 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
+		int dup=1;
+		for(int x=0; x<arr.length;x++){
+			if(arr[x].equalsIgnoreCase(check)){
+				dup=dup+1;
+			}
+		}
+		
 
-		return 0;	// Dummy value, delete when needed.
+		return dup;	// Dummy value, delete when needed.
 	}
 
 
@@ -82,8 +131,17 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+		int dup=0;
+		String common="Ohhhh im a ghost, I will disappear soon ohhhhhh";
+		for(int x=0; x<arr.length;x++){
+			if(dup<checksArray(arr,arr[x])){
+				dup=checksArray(arr,arr[x]);
+				common=arr[x];
+			}
+			
+		}
 
-		return "";	// Dummy value, delete when needed.
+		return common;	// Dummy value, delete when needed.
 	}
 
 
