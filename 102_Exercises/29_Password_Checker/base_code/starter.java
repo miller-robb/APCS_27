@@ -29,6 +29,36 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        int weak=0;
+        int medium=0;
+        int strong=0;
+        int a=0;
+        for(int x=0; x<passwords.length;x++){
+            a=0;
+            if(passwords[x].length()>=8){
+                a=a+1;
+            }
+            if(passwords[x].contains("!")||passwords[x].contains("@")||passwords[x].contains("#")||passwords[x].contains("$")||passwords[x].contains("%")||passwords[x].contains("^")||passwords[x].contains("&")){
+                a=a+1;
+            }
+            if(a==2){
+                a=3;
+            }
+            if(a==0){
+                weak=weak+1;
+
+            }
+            if(a==1){
+                medium=medium+1;
+            }
+            if(a==3){
+                strong=strong+1;
+            }
+        }
+        System.out.println("# of Weak: "+weak);
+        System.out.println("# of Medium: "+medium);
+        System.out.println("# of Strong: "+strong);
+
 
 		
 	}
